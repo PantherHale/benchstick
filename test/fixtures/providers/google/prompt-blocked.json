@@ -1,0 +1,6 @@
+{
+  "promptFeedback": { "blockReason": "PROHIBITED_CONTENT" },
+  "usageMetadata": { "promptTokenCount": 30, "totalTokenCount": 30 },
+  "modelVersion": "gemini-2.5-flash",
+  "responseId": "fake-google-resp-0006"
+}

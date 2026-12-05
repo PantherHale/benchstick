@@ -1,0 +1,19 @@
+{
+  "description": "Optional: save each Claude Code session to Benchstick's local database when a turn or session ends, so tasks survive Claude Code's 30-day transcript cleanup. Does nothing until you run `benchstick hook enable`. Offline; never blocks.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/benchstick.mjs\" hook record", "timeout": 30 }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/benchstick.mjs\" hook record", "timeout": 30 }
+        ]
+      }
+    ]
+  }
+}

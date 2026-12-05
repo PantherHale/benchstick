@@ -1,0 +1,17 @@
+# Sample .env (all values are FAKE)
+NODE_ENV=production
+PORT=3000
+DATABASE_URL=postgres://[REDACTED:connection-string]@db.example.com:5432/app
+DATABASE_PASSWORD=[REDACTED:secret-assignment]
+export API_KEY="[REDACTED:secret-assignment]"
+export GITHUB_TOKEN=[REDACTED:github-token]
+STRIPE_SECRET=[REDACTED:secret-assignment]
+AUTH_COOKIE_SECRET='[REDACTED:secret-assignment]'
+PRIVATE_SIGNING_MATERIAL=[REDACTED:secret-assignment]
+SMTP_PASSWD=[REDACTED:secret-assignment]
+MYSQL_PWD=[REDACTED:secret-assignment]
+GOOGLE_APPLICATION_CREDENTIALS=[REDACTED:secret-assignment]
+LOG_LEVEL=debug
+DEBUG=false
+REFERENCE_TOKEN=${GITHUB_TOKEN}
+EMPTY_SECRET=

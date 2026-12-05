@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          { "functionCall": { "id": "fake-gemini-call-xyz", "name": "read_file", "args": { "path": "a.ts" } } }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": { "promptTokenCount": 10, "candidatesTokenCount": 5 },
+  "modelVersion": "gemini-2.5-flash",
+  "responseId": "fake-google-resp-0003"
+}

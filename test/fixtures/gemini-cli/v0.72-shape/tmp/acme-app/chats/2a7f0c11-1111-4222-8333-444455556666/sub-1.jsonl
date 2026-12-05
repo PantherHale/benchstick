@@ -1,0 +1,2 @@
+{"sessionId": "sub-1", "projectHash": "d388a92987872502eabe1a13626b3ea75e723395890bdecc2523bafb0b75b617", "startTime": "2026-11-21T08:00:12.000Z", "kind": "subagent"}
+{"id": "s1", "timestamp": "2026-11-21T08:00:13.000Z", "type": "gemini", "content": [{"text": "subagent looked around"}], "model": "gemini-3-flash", "tokens": {"input": 100, "output": 10, "cached": 0, "thoughts": 0, "tool": 0, "total": 110}}

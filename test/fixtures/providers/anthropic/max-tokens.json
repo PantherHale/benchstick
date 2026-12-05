@@ -1,0 +1,10 @@
+{
+  "id": "msg_FAKE03dddddddddddddddddddd",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-haiku-4-5-20251001",
+  "content": [{ "type": "text", "text": "Here is the start of a very long answer that got cut" }],
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "usage": { "input_tokens": 25, "output_tokens": 16 }
+}

@@ -1,0 +1,47 @@
+// Ordinary code that mentions secrets by name. redactText must leave it byte-for-byte unchanged.
+import { getToken, refreshToken } from './auth.ts';
+import type { Credentials } from './types.ts';
+
+export interface LoginForm {
+  username: string;
+  password: string;
+  apiKey?: string;
+  token: string | null;
+  secret: Secret;
+  privateKey: Buffer;
+  authorization: string;
+}
+
+export async function login(form: LoginForm, credentials: Credentials): Promise<void> {
+  const token = getToken();
+  let secret = form.secret;
+  const password = form.password;
+  const apiKey = process.env.API_KEY;
+  const authToken = await refreshToken(token);
+  const headers = { Authorization: `Bearer ${authToken}` };
+  const options = { token: accessToken, password, secret: form.secret };
+  if (token === undefined || password == null || secret !== other) throw new Error('missing');
+  const maxTokens = 4096;
+  const usage = { input_tokens: 1200, output_tokens: 300, cache_read_input_tokens: 0 };
+  for (const key of Object.keys(headers)) console.log(key, headers[key]);
+  const { token: t2 } = await client.auth({ token, password: form.password });
+  this.token = token;
+  config.password = form.password;
+  return send(token, { tokenCount: maxTokens, keyId: 'k1' });
+}
+
+def connect(password=password, token=None):
+    secret = os.environ["APP_SECRET"]
+    return Client(token=token, api_key=os.getenv("API_KEY"))
+
+func main() {
+	token := os.Getenv("TOKEN")
+	password := getPassword()
+}
+
+// Package versions, decorators, retina images and SSH remotes are not emails:
+// react@18.3.1 lodash@4.17.21 @types/node icon@2x.png git@github.com:org/repo.git
+// URLs without credentials stay: https://example.com:8443/path?x=1 postgres://db.example.com/app
+// Hashes not next to a secret-ish word stay: commit 3f786850e387550fdab836ed7e6dc881de23001b
+// -----BEGIN PRIVATE KEY----- appears as a constant in parsers without a body
+const PEM_HEADER = '-----BEGIN PRIVATE KEY-----';

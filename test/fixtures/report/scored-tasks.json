@@ -1,0 +1,2079 @@
+[
+ {
+  "task": {
+   "id": "fake-session-0#0",
+   "sessionId": "fake-session-0",
+   "index": 0,
+   "prompt": "Add a --json flag to the export command",
+   "startedAt": "2026-11-20T09:00:00.000Z",
+   "endedAt": "2026-11-20T09:01:00.000Z",
+   "models": [
+    "claude-sonnet-4-5",
+    "claude-haiku-4-5"
+   ],
+   "boundary": "session_start",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u0",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T09:00:00.000Z",
+     "isSidechain": false,
+     "text": "Add a --json flag to the export command",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a0",
+     "parentUuid": "u0",
+     "timestamp": "2026-11-20T09:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_0",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 400,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    },
+    {
+     "kind": "assistant",
+     "uuid": "s0",
+     "parentUuid": "a0",
+     "timestamp": "2026-11-20T09:00:00.000Z",
+     "isSidechain": true,
+     "messageId": "msg_fake_sub_0",
+     "model": "claude-haiku-4-5",
+     "text": "sub",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 10,
+      "outputTokens": 9000,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 0
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-0#0",
+   "corrections": 1,
+   "followUps": 0,
+   "interrupts": 1,
+   "toolRejections": 0,
+   "toolCalls": 5,
+   "toolFailures": 1,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 1,
+   "assistantTurns": 2,
+   "durationMs": 72000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.002,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/alpha",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-0#1",
+   "sessionId": "fake-session-0",
+   "index": 1,
+   "prompt": "Fix the flaky date test in utils",
+   "startedAt": "2026-11-20T10:00:00.000Z",
+   "endedAt": "2026-11-20T10:02:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u1",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T10:00:00.000Z",
+     "isSidechain": false,
+     "text": "Fix the flaky date test in utils",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a1",
+     "parentUuid": "u1",
+     "timestamp": "2026-11-20T10:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_1",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 410,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-0#1",
+   "corrections": 0,
+   "followUps": 1,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 6,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 2,
+   "filesTouched": 2,
+   "assistantTurns": 3,
+   "durationMs": 132000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.039,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/beta-site",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-0#2",
+   "sessionId": "fake-session-0",
+   "index": 2,
+   "prompt": "no, keep the old function name",
+   "startedAt": "2026-11-20T11:00:00.000Z",
+   "endedAt": "2026-11-20T11:03:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u2",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T11:00:00.000Z",
+     "isSidechain": false,
+     "text": "no, keep the old function name",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a2",
+     "parentUuid": "u2",
+     "timestamp": "2026-11-20T11:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_2",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 420,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-0#2",
+   "corrections": 0,
+   "followUps": 2,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 7,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 3,
+   "assistantTurns": 4,
+   "durationMs": 192000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.076,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": null,
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-1#0",
+   "sessionId": "fake-session-1",
+   "index": 0,
+   "prompt": "Refactor the config loader to use <T> generics & \"strict\" types",
+   "startedAt": "2026-11-20T12:00:00.000Z",
+   "endedAt": "2026-11-20T12:04:00.000Z",
+   "models": [
+    "claude-haiku-4-5"
+   ],
+   "boundary": "session_start",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u3",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T12:00:00.000Z",
+     "isSidechain": false,
+     "text": "Refactor the config loader to use <T> generics & \"strict\" types",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a3",
+     "parentUuid": "u3",
+     "timestamp": "2026-11-20T12:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_3",
+     "model": "claude-haiku-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 430,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-1#0",
+   "corrections": 0,
+   "followUps": 0,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 8,
+   "toolFailures": 1,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 1,
+   "assistantTurns": 5,
+   "durationMs": 252000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.113,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/alpha",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-1#1",
+   "sessionId": "fake-session-1",
+   "index": 1,
+   "prompt": "Write a README section on installing",
+   "startedAt": "2026-11-20T13:00:00.000Z",
+   "endedAt": "2026-11-20T13:05:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u4",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T13:00:00.000Z",
+     "isSidechain": false,
+     "text": "Write a README section on installing",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a4",
+     "parentUuid": "u4",
+     "timestamp": "2026-11-20T13:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_4",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 440,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-1#1",
+   "corrections": 1,
+   "followUps": 1,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 9,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 2,
+   "assistantTurns": 6,
+   "durationMs": 312000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.15,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/beta-site",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-1#2",
+   "sessionId": "fake-session-1",
+   "index": 2,
+   "prompt": "Why does `npm test` fail on CI?",
+   "startedAt": "2026-11-20T14:00:00.000Z",
+   "endedAt": "2026-11-20T14:06:00.000Z",
+   "models": [
+    "claude-sonnet-4-5",
+    "claude-haiku-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u5",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T14:00:00.000Z",
+     "isSidechain": false,
+     "text": "Why does `npm test` fail on CI?",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a5",
+     "parentUuid": "u5",
+     "timestamp": "2026-11-20T14:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_5",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 450,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    },
+    {
+     "kind": "assistant",
+     "uuid": "s5",
+     "parentUuid": "a5",
+     "timestamp": "2026-11-20T14:00:00.000Z",
+     "isSidechain": true,
+     "messageId": "msg_fake_sub_5",
+     "model": "claude-haiku-4-5",
+     "text": "sub",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 10,
+      "outputTokens": 9000,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 0
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-1#2",
+   "corrections": 0,
+   "followUps": 2,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 5,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 3,
+   "assistantTurns": 7,
+   "durationMs": 372000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.187,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": null,
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-2#0",
+   "sessionId": "fake-session-2",
+   "index": 0,
+   "prompt": "Add a --json flag to the export command",
+   "startedAt": "2026-11-20T15:00:00.000Z",
+   "endedAt": "2026-11-20T15:07:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "session_start",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u6",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T15:00:00.000Z",
+     "isSidechain": false,
+     "text": "Add a --json flag to the export command",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a6",
+     "parentUuid": "u6",
+     "timestamp": "2026-11-20T15:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_6",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 460,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-2#0",
+   "corrections": 0,
+   "followUps": 0,
+   "interrupts": 1,
+   "toolRejections": 0,
+   "toolCalls": 6,
+   "toolFailures": 1,
+   "retries": 0,
+   "reworkEdits": 2,
+   "filesTouched": 1,
+   "assistantTurns": 2,
+   "durationMs": 432000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.224,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/alpha",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-2#1",
+   "sessionId": "fake-session-2",
+   "index": 1,
+   "prompt": "Fix the flaky date test in utils",
+   "startedAt": "2026-11-20T16:00:00.000Z",
+   "endedAt": "2026-11-20T16:01:00.000Z",
+   "models": [
+    "claude-haiku-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u7",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T16:00:00.000Z",
+     "isSidechain": false,
+     "text": "Fix the flaky date test in utils",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a7",
+     "parentUuid": "u7",
+     "timestamp": "2026-11-20T16:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_7",
+     "model": "claude-haiku-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 470,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-2#1",
+   "corrections": 0,
+   "followUps": 1,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 7,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 2,
+   "assistantTurns": 3,
+   "durationMs": 72000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": null,
+   "unpricedModels": [
+    "claude-future-9"
+   ],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/beta-site",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-2#2",
+   "sessionId": "fake-session-2",
+   "index": 2,
+   "prompt": "no, keep the old function name",
+   "startedAt": "2026-11-20T17:00:00.000Z",
+   "endedAt": "2026-11-20T17:02:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u8",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T17:00:00.000Z",
+     "isSidechain": false,
+     "text": "no, keep the old function name",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a8",
+     "parentUuid": "u8",
+     "timestamp": "2026-11-20T17:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_8",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 480,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-2#2",
+   "corrections": 1,
+   "followUps": 2,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 8,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 3,
+   "assistantTurns": 4,
+   "durationMs": 132000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.298,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": null,
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-3#0",
+   "sessionId": "fake-session-3",
+   "index": 0,
+   "prompt": "Refactor the config loader to use <T> generics & \"strict\" types",
+   "startedAt": "2026-11-20T18:00:00.000Z",
+   "endedAt": "2026-11-20T18:03:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "session_start",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u9",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T18:00:00.000Z",
+     "isSidechain": false,
+     "text": "Refactor the config loader to use <T> generics & \"strict\" types",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a9",
+     "parentUuid": "u9",
+     "timestamp": "2026-11-20T18:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_9",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 490,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-3#0",
+   "corrections": 0,
+   "followUps": 0,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 9,
+   "toolFailures": 1,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 1,
+   "assistantTurns": 5,
+   "durationMs": 192000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.335,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/alpha",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-3#1",
+   "sessionId": "fake-session-3",
+   "index": 1,
+   "prompt": "Write a README section on installing",
+   "startedAt": "2026-11-20T19:00:00.000Z",
+   "endedAt": "2026-11-20T19:04:00.000Z",
+   "models": [
+    "claude-sonnet-4-5",
+    "claude-haiku-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u10",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T19:00:00.000Z",
+     "isSidechain": false,
+     "text": "Write a README section on installing",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a10",
+     "parentUuid": "u10",
+     "timestamp": "2026-11-20T19:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_10",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 500,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    },
+    {
+     "kind": "assistant",
+     "uuid": "s10",
+     "parentUuid": "a10",
+     "timestamp": "2026-11-20T19:00:00.000Z",
+     "isSidechain": true,
+     "messageId": "msg_fake_sub_10",
+     "model": "claude-haiku-4-5",
+     "text": "sub",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 10,
+      "outputTokens": 9000,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 0
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-3#1",
+   "corrections": 0,
+   "followUps": 1,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 5,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 2,
+   "assistantTurns": 6,
+   "durationMs": 252000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.372,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/beta-site",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-3#2",
+   "sessionId": "fake-session-3",
+   "index": 2,
+   "prompt": "Why does `npm test` fail on CI?",
+   "startedAt": "2026-11-20T20:00:00.000Z",
+   "endedAt": "2026-11-20T20:05:00.000Z",
+   "models": [
+    "claude-haiku-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u11",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T20:00:00.000Z",
+     "isSidechain": false,
+     "text": "Why does `npm test` fail on CI?",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a11",
+     "parentUuid": "u11",
+     "timestamp": "2026-11-20T20:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_11",
+     "model": "claude-haiku-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 510,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-3#2",
+   "corrections": 0,
+   "followUps": 2,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 6,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 2,
+   "filesTouched": 3,
+   "assistantTurns": 7,
+   "durationMs": 312000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.409,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": null,
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-4#0",
+   "sessionId": "fake-session-4",
+   "index": 0,
+   "prompt": "Add a --json flag to the export command",
+   "startedAt": "2026-11-20T21:00:00.000Z",
+   "endedAt": "2026-11-20T21:06:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "session_start",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u12",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T21:00:00.000Z",
+     "isSidechain": false,
+     "text": "Add a --json flag to the export command",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a12",
+     "parentUuid": "u12",
+     "timestamp": "2026-11-20T21:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_12",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 520,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-4#0",
+   "corrections": 1,
+   "followUps": 0,
+   "interrupts": 1,
+   "toolRejections": 0,
+   "toolCalls": 7,
+   "toolFailures": 1,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 1,
+   "assistantTurns": 2,
+   "durationMs": 372000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.446,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/alpha",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-4#1",
+   "sessionId": "fake-session-4",
+   "index": 1,
+   "prompt": "Fix the flaky date test in utils",
+   "startedAt": "2026-11-20T22:00:00.000Z",
+   "endedAt": "2026-11-20T22:07:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u13",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T22:00:00.000Z",
+     "isSidechain": false,
+     "text": "Fix the flaky date test in utils",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a13",
+     "parentUuid": "u13",
+     "timestamp": "2026-11-20T22:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_13",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 530,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-4#1",
+   "corrections": 0,
+   "followUps": 1,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 8,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 2,
+   "assistantTurns": 3,
+   "durationMs": 432000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.483,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/beta-site",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-4#2",
+   "sessionId": "fake-session-4",
+   "index": 2,
+   "prompt": "no, keep the old function name",
+   "startedAt": "2026-11-20T23:00:00.000Z",
+   "endedAt": "2026-11-20T23:01:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u14",
+     "parentUuid": null,
+     "timestamp": "2026-11-20T23:00:00.000Z",
+     "isSidechain": false,
+     "text": "no, keep the old function name",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a14",
+     "parentUuid": "u14",
+     "timestamp": "2026-11-20T23:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_14",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 540,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-4#2",
+   "corrections": 0,
+   "followUps": 2,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 9,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 3,
+   "assistantTurns": 4,
+   "durationMs": 72000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.52,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": null,
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-5#0",
+   "sessionId": "fake-session-5",
+   "index": 0,
+   "prompt": "Refactor the config loader to use <T> generics & \"strict\" types",
+   "startedAt": "2026-11-21T00:00:00.000Z",
+   "endedAt": "2026-11-21T00:02:00.000Z",
+   "models": [
+    "claude-haiku-4-5"
+   ],
+   "boundary": "session_start",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u15",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T00:00:00.000Z",
+     "isSidechain": false,
+     "text": "Refactor the config loader to use <T> generics & \"strict\" types",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a15",
+     "parentUuid": "u15",
+     "timestamp": "2026-11-21T00:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_15",
+     "model": "claude-haiku-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 550,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    },
+    {
+     "kind": "assistant",
+     "uuid": "s15",
+     "parentUuid": "a15",
+     "timestamp": "2026-11-21T00:00:00.000Z",
+     "isSidechain": true,
+     "messageId": "msg_fake_sub_15",
+     "model": "claude-haiku-4-5",
+     "text": "sub",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 10,
+      "outputTokens": 9000,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 0
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-5#0",
+   "corrections": 0,
+   "followUps": 0,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 5,
+   "toolFailures": 1,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 1,
+   "assistantTurns": 5,
+   "durationMs": 132000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.557,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/alpha",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-5#1",
+   "sessionId": "fake-session-5",
+   "index": 1,
+   "prompt": "Write a README section on installing",
+   "startedAt": "2026-11-21T01:00:00.000Z",
+   "endedAt": "2026-11-21T01:03:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u16",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T01:00:00.000Z",
+     "isSidechain": false,
+     "text": "Write a README section on installing",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a16",
+     "parentUuid": "u16",
+     "timestamp": "2026-11-21T01:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_16",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 560,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-5#1",
+   "corrections": 1,
+   "followUps": 1,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 6,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 2,
+   "filesTouched": 2,
+   "assistantTurns": 6,
+   "durationMs": 192000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.594,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/beta-site",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-5#2",
+   "sessionId": "fake-session-5",
+   "index": 2,
+   "prompt": "Why does `npm test` fail on CI?",
+   "startedAt": "2026-11-21T02:00:00.000Z",
+   "endedAt": "2026-11-21T02:04:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u17",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T02:00:00.000Z",
+     "isSidechain": false,
+     "text": "Why does `npm test` fail on CI?",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a17",
+     "parentUuid": "u17",
+     "timestamp": "2026-11-21T02:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_17",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 570,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-5#2",
+   "corrections": 0,
+   "followUps": 2,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 7,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 3,
+   "assistantTurns": 7,
+   "durationMs": 252000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.631,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": null,
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-6#0",
+   "sessionId": "fake-session-6",
+   "index": 0,
+   "prompt": "Add a --json flag to the export command",
+   "startedAt": "2026-11-21T03:00:00.000Z",
+   "endedAt": "2026-11-21T03:05:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "session_start",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u18",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T03:00:00.000Z",
+     "isSidechain": false,
+     "text": "Add a --json flag to the export command",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a18",
+     "parentUuid": "u18",
+     "timestamp": "2026-11-21T03:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_18",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 580,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-6#0",
+   "corrections": 0,
+   "followUps": 0,
+   "interrupts": 1,
+   "toolRejections": 0,
+   "toolCalls": 8,
+   "toolFailures": 1,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 1,
+   "assistantTurns": 2,
+   "durationMs": 312000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.668,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/alpha",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-6#1",
+   "sessionId": "fake-session-6",
+   "index": 1,
+   "prompt": "Fix the flaky date test in utils",
+   "startedAt": "2026-11-21T04:00:00.000Z",
+   "endedAt": "2026-11-21T04:06:00.000Z",
+   "models": [
+    "claude-haiku-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u19",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T04:00:00.000Z",
+     "isSidechain": false,
+     "text": "Fix the flaky date test in utils",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a19",
+     "parentUuid": "u19",
+     "timestamp": "2026-11-21T04:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_19",
+     "model": "claude-haiku-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 590,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-6#1",
+   "corrections": 0,
+   "followUps": 1,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 9,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 2,
+   "assistantTurns": 3,
+   "durationMs": 372000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.705,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/beta-site",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-6#2",
+   "sessionId": "fake-session-6",
+   "index": 2,
+   "prompt": "no, keep the old function name",
+   "startedAt": "2026-11-21T05:00:00.000Z",
+   "endedAt": "2026-11-21T05:07:00.000Z",
+   "models": [
+    "claude-sonnet-4-5",
+    "claude-haiku-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u20",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T05:00:00.000Z",
+     "isSidechain": false,
+     "text": "no, keep the old function name",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a20",
+     "parentUuid": "u20",
+     "timestamp": "2026-11-21T05:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_20",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 600,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    },
+    {
+     "kind": "assistant",
+     "uuid": "s20",
+     "parentUuid": "a20",
+     "timestamp": "2026-11-21T05:00:00.000Z",
+     "isSidechain": true,
+     "messageId": "msg_fake_sub_20",
+     "model": "claude-haiku-4-5",
+     "text": "sub",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 10,
+      "outputTokens": 9000,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 0
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-6#2",
+   "corrections": 1,
+   "followUps": 2,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 5,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 3,
+   "assistantTurns": 4,
+   "durationMs": 432000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.742,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": null,
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-7#0",
+   "sessionId": "fake-session-7",
+   "index": 0,
+   "prompt": "Refactor the config loader to use <T> generics & \"strict\" types",
+   "startedAt": "2026-11-21T06:00:00.000Z",
+   "endedAt": "2026-11-21T06:01:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "session_start",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u21",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T06:00:00.000Z",
+     "isSidechain": false,
+     "text": "Refactor the config loader to use <T> generics & \"strict\" types",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a21",
+     "parentUuid": "u21",
+     "timestamp": "2026-11-21T06:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_21",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 610,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-7#0",
+   "corrections": 0,
+   "followUps": 0,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 6,
+   "toolFailures": 1,
+   "retries": 0,
+   "reworkEdits": 2,
+   "filesTouched": 1,
+   "assistantTurns": 5,
+   "durationMs": 72000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.779,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/alpha",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-7#1",
+   "sessionId": "fake-session-7",
+   "index": 1,
+   "prompt": "Write a README section on installing",
+   "startedAt": "2026-11-21T07:00:00.000Z",
+   "endedAt": "2026-11-21T07:02:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u22",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T07:00:00.000Z",
+     "isSidechain": false,
+     "text": "Write a README section on installing",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a22",
+     "parentUuid": "u22",
+     "timestamp": "2026-11-21T07:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_22",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 620,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-7#1",
+   "corrections": 0,
+   "followUps": 1,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 7,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 2,
+   "assistantTurns": 6,
+   "durationMs": 132000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.816,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/beta-site",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-7#2",
+   "sessionId": "fake-session-7",
+   "index": 2,
+   "prompt": "Why does `npm test` fail on CI?",
+   "startedAt": "2026-11-21T08:00:00.000Z",
+   "endedAt": "2026-11-21T08:03:00.000Z",
+   "models": [
+    "claude-haiku-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u23",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T08:00:00.000Z",
+     "isSidechain": false,
+     "text": "Why does `npm test` fail on CI?",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a23",
+     "parentUuid": "u23",
+     "timestamp": "2026-11-21T08:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_23",
+     "model": "claude-haiku-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 630,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-7#2",
+   "corrections": 0,
+   "followUps": 2,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 8,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 3,
+   "assistantTurns": 7,
+   "durationMs": 192000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.853,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": null,
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-8#0",
+   "sessionId": "fake-session-8",
+   "index": 0,
+   "prompt": "Add a --json flag to the export command",
+   "startedAt": "2026-11-21T09:00:00.000Z",
+   "endedAt": "2026-11-21T09:04:00.000Z",
+   "models": [
+    "claude-sonnet-4-5"
+   ],
+   "boundary": "session_start",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u24",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T09:00:00.000Z",
+     "isSidechain": false,
+     "text": "Add a --json flag to the export command",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a24",
+     "parentUuid": "u24",
+     "timestamp": "2026-11-21T09:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_24",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 640,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-8#0",
+   "corrections": 1,
+   "followUps": 0,
+   "interrupts": 1,
+   "toolRejections": 0,
+   "toolCalls": 9,
+   "toolFailures": 1,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 1,
+   "assistantTurns": 2,
+   "durationMs": 252000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.89,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/alpha",
+  "tool": "claude-code"
+ },
+ {
+  "task": {
+   "id": "fake-session-8#1",
+   "sessionId": "fake-session-8",
+   "index": 1,
+   "prompt": "Fix the flaky date test in utils",
+   "startedAt": "2026-11-21T10:00:00.000Z",
+   "endedAt": "2026-11-21T10:05:00.000Z",
+   "models": [
+    "claude-sonnet-4-5",
+    "claude-haiku-4-5"
+   ],
+   "boundary": "new_prompt",
+   "events": [
+    {
+     "kind": "user_prompt",
+     "uuid": "u25",
+     "parentUuid": null,
+     "timestamp": "2026-11-21T10:00:00.000Z",
+     "isSidechain": false,
+     "text": "Fix the flaky date test in utils",
+     "slashCommand": null
+    },
+    {
+     "kind": "assistant",
+     "uuid": "a25",
+     "parentUuid": "u25",
+     "timestamp": "2026-11-21T10:00:00.000Z",
+     "isSidechain": false,
+     "messageId": "msg_fake_25",
+     "model": "claude-sonnet-4-5",
+     "text": "ok",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 100,
+      "outputTokens": 650,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 2000
+     },
+     "stopReason": "end_turn"
+    },
+    {
+     "kind": "assistant",
+     "uuid": "s25",
+     "parentUuid": "a25",
+     "timestamp": "2026-11-21T10:00:00.000Z",
+     "isSidechain": true,
+     "messageId": "msg_fake_sub_25",
+     "model": "claude-haiku-4-5",
+     "text": "sub",
+     "toolCalls": [],
+     "usage": {
+      "inputTokens": 10,
+      "outputTokens": 9000,
+      "cacheWriteTokens": 0,
+      "cacheWrite5mTokens": 0,
+      "cacheWrite1hTokens": 0,
+      "cacheReadTokens": 0
+     },
+     "stopReason": "end_turn"
+    }
+   ]
+  },
+  "signals": {
+   "taskId": "fake-session-8#1",
+   "corrections": 0,
+   "followUps": 1,
+   "interrupts": 0,
+   "toolRejections": 0,
+   "toolCalls": 5,
+   "toolFailures": 0,
+   "retries": 0,
+   "reworkEdits": 0,
+   "filesTouched": 2,
+   "assistantTurns": 3,
+   "durationMs": 312000,
+   "usage": {
+    "inputTokens": 100,
+    "outputTokens": 400,
+    "cacheWriteTokens": 0,
+    "cacheWrite5mTokens": 0,
+    "cacheWrite1hTokens": 0,
+    "cacheReadTokens": 2000
+   },
+   "peakContextTokens": 2100
+  },
+  "cost": {
+   "usd": 0.927,
+   "unpricedModels": [],
+   "priceTableDate": "2026-11-01"
+  },
+  "projectPath": "/home/dev/projects/beta-site",
+  "tool": "claude-code"
+ }
+]

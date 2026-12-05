@@ -1,0 +1,26 @@
+user: here is my key sk-ant-api03-FAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE-FAKE_FAKEAA please use it
+assistant: Got it. Also found OPENAI_API_KEY=sk-proj-FAKE1234567890abcdefFAKE_xyz in .env
+{"type":"tool_result","content":"export ANTHROPIC_API_KEY=\"sk-ant-admin01-FAKEFAKEFAKEFAKEFAKE1234\""}
+Google: AIzaSyFAKEFAKEFAKEFAKEFAKEFAKEFAKE12345
+gh: ghp_FAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE1234 gho_FAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE1234 ghs_FAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE1234
+gh: github_pat_11FAKEFAKE0123456789_FAKEFAKEFAKEFAKEFAKE
+gitlab: glpat-FAKEFAKEFAKEFAKEFAKE slack: xoxb-123456789012-FAKEFAKEFAKE
+stripe: sk_live_FAKEFAKEFAKEFAKEFAKE1234 rk_live_FAKEFAKEFAKEFAKE1234 pk_live_FAKEFAKEFAKEFAKE1234
+[default]
+aws_access_key_id = AKIAFAKEFAKEFAKEFAKE
+aws_secret_access_key = FAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE
+session: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJGQUtFIn0.FAKEsignatureFAKEsignature
+$ curl -H "Authorization: Bearer FAKEtoken1234567890abcdef" -H 'Authorization: Basic RkFLRTpGQUtF' https://api.example.com/v1
+-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQFAKEFAKEFAKEFAKEFAKEFAKEFAKE
+FAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE==
+-----END OPENSSH PRIVATE KEY-----
+clone https://FAKEuser:FAKEpass@git.example.com/org/repo.git
+db: mongodb+srv://FAKEuser:FAKEpass@cluster0.example.net/app redis://:FAKEredispw@cache.example.com:6379/0
+contact FAKE.person@example.com or fake+FAKE@sub.example.co.uk
+config.json: {"apiKey": "FAKEapikey", "password": "FAKE pass phrase", "region": "us-east-1"}
+yaml: POSTGRES_PASSWORD: FAKEpostgres
+my api token is a8f9c2e1b7d64f3a9e0c5b2d8f1a7e6cFAKE4b9d0e3f
+$ mysql --password FAKEmysqlpw -u root && curl -u bob:FAKEcurlpw https://example.com
+Cookie: sessionid=FAKEcookie; csrftoken=FAKEcsrf
+GET /callback?code=abc&access_token=FAKEaccesstoken&state=xyz

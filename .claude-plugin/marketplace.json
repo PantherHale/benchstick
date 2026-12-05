@@ -1,0 +1,15 @@
+{
+  "name": "benchstick",
+  "owner": { "name": "Benchstick contributors" },
+  "description": "Benchstick: a personal, cross-company benchmark for AI coding.",
+  "plugins": [
+    {
+      "name": "benchstick",
+      "source": "./plugin",
+      "description": "Which AI coding setup works best on your projects: offline scan of your Claude Code logs, controlled replays under a hard budget, recommendations with confidence intervals.",
+      "version": "0.1.0",
+      "category": "development",
+      "tags": ["benchmark", "evaluation", "models", "cost", "local-first"]
+    }
+  ]
+}

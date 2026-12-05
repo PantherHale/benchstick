@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:benchstick:spec:task-card:1",
+  "title": "Task Card v1",
+  "description": "Describes one AI coding task taken from real work, and how each setup (tool + model) did on it. A 'private' card may hold the request text, file names and commits; a 'shareable' card must not. Scores are 0..1, higher is better; null always means 'not measured', never zero. Keys starting with 'x-' are free for other tools.",
+  "type": "object",
+  "required": ["specVersion", "id", "visibility", "createdAt", "producer", "task", "runs"],
+  "properties": {
+    "specVersion": { "const": "1.0" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "visibility": { "enum": ["private", "shareable"] },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "producer": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 50 }
+      },
+      "additionalProperties": false
+    },
+    "task": { "$ref": "#/$defs/task" },
+    "original": { "$ref": "#/$defs/original" },
+    "runs": { "type": "array", "items": { "$ref": "#/$defs/run" } }
+  },
+  "patternProperties": { "^x-": true },
+  "additionalProperties": false,
+  "if": { "properties": { "visibility": { "const": "shareable" } } },
+  "then": {
+    "properties": {
+      "id": { "pattern": "^[A-Za-z0-9_-]{8,64}$" },
+      "task": {
+        "properties": {
+          "request": false,
+          "followUps": false,
+          "files": false,
+          "repo": false,
+          "checks": { "items": { "properties": { "command": false } } }
+        }
+      },
+      "runs": { "items": { "properties": { "rules": { "properties": { "details": false } } } } }
+    }
+  },
+  "$defs": {
+    "score": {
+      "description": "0..1, higher is better; null = not measured.",
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "usd": { "type": ["number", "null"], "minimum": 0 },
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$" },
+    "task": {
+      "type": "object",
+      "required": ["type", "band", "source"],
+      "properties": {
+        "type": {
+          "enum": ["ui", "bugfix", "feature", "refactor", "tests", "docs", "infra", "research", "review", "game", "other"]
+        },
+        "band": {
+          "description": "Difficulty band, the higher of two levels: files written (1 = small, 2-4 = medium, 5+ = large) and lines added (up to 40 = small, 41-250 = medium, 251+ = large); no-code when no file was written; null when not known.",
+          "enum": ["no-code", "small", "medium", "large", null]
+        },
+        "languages": { "type": "array", "items": { "type": "string", "maxLength": 40 }, "maxItems": 20, "uniqueItems": true },
+        "stack": { "type": "array", "items": { "type": "string", "maxLength": 60 }, "maxItems": 20, "uniqueItems": true },
+        "source": {
+          "description": "Where the task came from: the tool and model that did it originally.",
+          "type": "object",
+          "required": ["tool"],
+          "properties": {
+            "tool": { "type": "string", "minLength": 1, "maxLength": 60 },
+            "model": { "type": ["string", "null"], "maxLength": 120 },
+            "recordedAt": { "type": "string", "format": "date-time" }
+          },
+          "additionalProperties": false
+        },
+        "request": { "type": "string", "maxLength": 20000 },
+        "followUps": { "type": "array", "items": { "type": "string", "maxLength": 20000 } },
+        "files": { "type": "array", "items": { "type": "string", "maxLength": 1000 } },
+        "repo": {
+          "type": "object",
+          "required": ["baseSha"],
+          "properties": {
+            "baseSha": { "$ref": "#/$defs/sha" },
+            "acceptedSha": { "anyOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+            "interveningCommits": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": { "enum": ["build", "typecheck", "lint", "test"] },
+              "command": { "type": "string", "maxLength": 2000 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "original": {
+      "description": "How the original task went in real life.",
+      "type": "object",
+      "properties": {
+        "costUsd": { "$ref": "#/$defs/usd" },
+        "turns": { "type": ["integer", "null"], "minimum": 0 },
+        "durationMs": { "type": ["integer", "null"], "minimum": 0 },
+        "corrections": { "type": ["integer", "null"], "minimum": 0 },
+        "survival": {
+          "description": "Share of the AI's landed lines still in the repository N days after they landed.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["days", "rate"],
+            "properties": {
+              "days": { "type": "integer", "minimum": 1 },
+              "rate": { "$ref": "#/$defs/score" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "setup": {
+      "type": "object",
+      "required": ["id", "runner", "model", "company", "level"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "runner": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "provider": { "type": "string", "maxLength": 60 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "level": {
+          "description": "model = neutral agent (only the model changes); setup = the real tool.",
+          "enum": ["model", "setup"]
+        },
+        "local": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "run": {
+      "type": "object",
+      "required": ["setup", "runIndex", "status", "scores"],
+      "properties": {
+        "setup": { "$ref": "#/$defs/setup" },
+        "runIndex": { "type": "integer", "minimum": 1 },
+        "status": { "enum": ["completed", "failed", "timeout", "cost_limit", "sandbox_error", "skipped_budget"] },
+        "costUsd": { "$ref": "#/$defs/usd" },
+        "costSource": { "enum": ["tool-reported", "price-table", "local-free", "unknown"] },
+        "durationMs": { "type": ["integer", "null"], "minimum": 0 },
+        "turns": { "type": ["integer", "null"], "minimum": 0 },
+        "scores": {
+          "description": "The six grading layers. Each is 0..1 or null (not measured).",
+          "type": "object",
+          "required": ["exec", "acceptance", "taste", "visual"],
+          "properties": {
+            "exec": { "$ref": "#/$defs/score" },
+            "acceptance": { "$ref": "#/$defs/score" },
+            "taste": { "$ref": "#/$defs/score" },
+            "visual": { "$ref": "#/$defs/score" }
+          },
+          "patternProperties": { "^x-": true },
+          "additionalProperties": false
+        },
+        "rules": {
+          "type": "object",
+          "required": ["violations"],
+          "properties": {
+            "violations": { "type": "integer", "minimum": 0 },
+            "findings": {
+              "type": "array",
+              "items": {
+                "enum": ["committed", "attribution", "banned-pattern", "ignored-dont", "out-of-scope", "network-attempt", "push-attempt"]
+              }
+            },
+            "details": { "type": "array", "items": { "type": "string", "maxLength": 2000 } }
+          },
+          "additionalProperties": false
+        },
+        "efficiency": {
+          "type": "object",
+          "properties": {
+            "costRatio": { "type": ["number", "null"], "minimum": 0 },
+            "timeRatio": { "type": ["number", "null"], "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    }
+  }
+}

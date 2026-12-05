@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          { "text": "Planning the answer.", "thought": true },
+          { "text": "The function returns the sum of both arguments.", "thoughtSignature": "FAKE-SIG-text-0001" }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 1200,
+    "candidatesTokenCount": 40,
+    "totalTokenCount": 1540,
+    "cachedContentTokenCount": 1000,
+    "thoughtsTokenCount": 300
+  },
+  "modelVersion": "gemini-3-pro-preview",
+  "responseId": "fake-google-resp-0001"
+}

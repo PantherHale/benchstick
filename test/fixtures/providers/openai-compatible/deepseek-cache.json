@@ -1,0 +1,20 @@
+{
+  "id": "fake-deepseek-resp-0001",
+  "object": "chat.completion",
+  "model": "deepseek-reasoner",
+  "choices": [
+    {
+      "index": 0,
+      "message": { "role": "assistant", "content": "All tests pass.", "reasoning_content": "Check the output first." },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 300,
+    "total_tokens": 2300,
+    "prompt_cache_hit_tokens": 1500,
+    "prompt_cache_miss_tokens": 500,
+    "completion_tokens_details": { "reasoning_tokens": 120 }
+  }
+}

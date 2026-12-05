@@ -1,0 +1,8 @@
+{
+  "model": "llama3.3:70b",
+  "message": { "role": "assistant", "content": "Partial ans" },
+  "done": true,
+  "done_reason": "length",
+  "prompt_eval_count": 20,
+  "eval_count": 16
+}

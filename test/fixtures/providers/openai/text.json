@@ -1,0 +1,18 @@
+{
+  "id": "resp_FAKE02aaaaaaaaaaaaaaaaaaaa",
+  "object": "response",
+  "status": "completed",
+  "error": null,
+  "incomplete_details": null,
+  "model": "gpt-4.1-2025-04-14",
+  "output": [
+    {
+      "id": "msg_FAKE02bbbbbbbbbbbbbbbbbbbb",
+      "type": "message",
+      "status": "completed",
+      "role": "assistant",
+      "content": [{ "type": "output_text", "text": "Done. All tests pass.", "annotations": [] }]
+    }
+  ],
+  "usage": { "input_tokens": 300, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 9, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 309 }
+}

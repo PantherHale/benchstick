@@ -1,0 +1,29 @@
+{
+  "name": "benchstick",
+  "version": "0.1.0",
+  "description": "Personal, cross-company benchmark for AI coding: which model and tool work best on YOUR projects. Offline scan of your Claude Code logs, controlled replays under a hard budget, recommendations with real confidence intervals.",
+  "author": {
+    "name": "Benchstick contributors"
+  },
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "benchmark",
+    "models",
+    "evaluation",
+    "cost",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "api.anthropic.com",
+      "api.openai.com",
+      "generativelanguage.googleapis.com",
+      "api.x.ai",
+      "openrouter.ai",
+      "api.deepseek.com",
+      "api.mistral.ai",
+      "api.moonshot.ai"
+    ]
+  }
+}

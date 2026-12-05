@@ -1,0 +1,21 @@
+{
+  "id": "gen-fake-openrouter-0001",
+  "provider": "FakeUpstream",
+  "model": "deepseek/deepseek-v3.2",
+  "object": "chat.completion",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "native_finish_reason": "stop",
+      "message": { "role": "assistant", "content": "Done.", "reasoning": "Thinking about it briefly." }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 100,
+    "completion_tokens": 20,
+    "total_tokens": 120,
+    "cost": 0.000123,
+    "prompt_tokens_details": { "cached_tokens": 40 },
+    "completion_tokens_details": { "reasoning_tokens": 8 }
+  }
+}

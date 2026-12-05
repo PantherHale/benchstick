@@ -1,0 +1,2 @@
+[ { "model": "claude-opus-5-5", "input": 1, "output": 2, "cacheWrite5m": 3, "cacheWrite1h": 4, "cacheRead": 0.5,
+    "tiers": [ { "aboveInputTokens": 1000, "input": 1e999, "output": 2 } ] } ]

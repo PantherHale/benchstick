@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "/home/dev/acme-app": "acme-app",
+    "/home/dev/old-proj": "old-proj"
+  }
+}

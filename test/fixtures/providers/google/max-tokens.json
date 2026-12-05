@@ -1,0 +1,8 @@
+{
+  "candidates": [
+    { "content": { "role": "model", "parts": [ { "text": "The answer is trunc" } ] }, "finishReason": "MAX_TOKENS" }
+  ],
+  "usageMetadata": { "promptTokenCount": 50, "candidatesTokenCount": 16 },
+  "modelVersion": "gemini-2.5-flash",
+  "responseId": "fake-google-resp-0004"
+}

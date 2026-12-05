@@ -1,0 +1,46 @@
+# Copy to .github/workflows/benchstick.yml in your repository.
+# Re-runs the shared suite when a model, tool, skill or instruction file changes,
+# once a week (new models), or by hand.
+name: Benchstick suite
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.benchstick/**'          # the suite itself, variants.json, setups
+      - 'CLAUDE.md'
+      - 'AGENTS.md'
+      - 'GEMINI.md'
+      - '.claude/**'             # Claude Code skills, agents, settings
+      - '.codex/**'
+      - '.gemini/**'
+      - '.mcp.json'
+  schedule:
+    - cron: '0 6 * * 1'          # Mondays 06:00 UTC
+  workflow_dispatch:
+
+# Do NOT trigger this from pull_request_target: it would run untrusted code with your API keys.
+permissions:
+  contents: read
+
+concurrency:
+  group: benchstick-suite
+  cancel-in-progress: false
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0                 # replay and grading need the history
+      - uses: ./action                   # or: <owner>/benchstick/action@<tag> once published
+        with:
+          setups: claude-code:claude-opus-5-5,codex:gpt-6.2-sol
+          budget: '10'
+          runs: '1'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -1,0 +1,30 @@
+{
+  "id": "msg_FAKE01aaaaaaaaaaaaaaaaaaaa",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "FAKESIG-EqQBCkYIBhgCIkB0ZXN0LW9ubHktc2lnbmF0dXJlLW5vdC1yZWFs"
+    },
+    { "type": "text", "text": "I'll read the file first." },
+    {
+      "type": "tool_use",
+      "id": "toolu_FAKE01bbbbbbbbbbbbbbbbbb",
+      "name": "read_file",
+      "input": { "path": "src/main.ts", "max_lines": 200 }
+    }
+  ],
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 1200,
+    "cache_creation_input_tokens": 3000,
+    "cache_read_input_tokens": 8000,
+    "cache_creation": { "ephemeral_5m_input_tokens": 2000, "ephemeral_1h_input_tokens": 1000 },
+    "output_tokens": 450,
+    "service_tier": "standard"
+  }
+}

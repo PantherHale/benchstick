@@ -1,0 +1,6 @@
+{
+  "candidates": [ { "finishReason": "SAFETY", "safetyRatings": [ { "category": "HARM_CATEGORY_DANGEROUS_CONTENT", "probability": "HIGH" } ] } ],
+  "usageMetadata": { "promptTokenCount": 30 },
+  "modelVersion": "gemini-2.5-flash",
+  "responseId": "fake-google-resp-0005"
+}

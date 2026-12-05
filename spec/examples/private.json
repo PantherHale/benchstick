@@ -1,0 +1,156 @@
+{
+  "specVersion": "1.0",
+  "id": "5f0c2a1e-0000-4000-8000-000000000001#2",
+  "visibility": "private",
+  "createdAt": "2026-12-02T12:00:00.000Z",
+  "producer": {
+    "name": "benchstick",
+    "version": "0.1.0"
+  },
+  "task": {
+    "type": "bugfix",
+    "band": "small",
+    "languages": [
+      "typescript"
+    ],
+    "source": {
+      "tool": "claude-code",
+      "model": "claude-opus-5-5",
+      "recordedAt": "2026-11-01T00:00:00Z"
+    },
+    "request": "The cart total is wrong when a coupon and a sale price both apply. Fix it and add a test.",
+    "files": [
+      "src/cart/total.ts",
+      "test/cart/total.test.ts"
+    ],
+    "repo": {
+      "baseSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "acceptedSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "interveningCommits": 0
+    },
+    "checks": [
+      {
+        "kind": "test",
+        "command": "npm test"
+      },
+      {
+        "kind": "typecheck",
+        "command": "npx tsc --noEmit"
+      }
+    ]
+  },
+  "original": {
+    "costUsd": 0.84,
+    "turns": 14,
+    "survival": [
+      {
+        "days": 7,
+        "rate": 0.9545
+      },
+      {
+        "days": 30,
+        "rate": 0.8636
+      }
+    ]
+  },
+  "runs": [
+    {
+      "setup": {
+        "id": "agent:ollama:qwen3-coder:30b",
+        "runner": "agent",
+        "provider": "ollama",
+        "model": "qwen3-coder:30b",
+        "company": "alibaba",
+        "level": "model",
+        "local": true
+      },
+      "runIndex": 1,
+      "status": "completed",
+      "costUsd": 0,
+      "costSource": "local-free",
+      "durationMs": 412000,
+      "turns": 31,
+      "scores": {
+        "exec": 0.5,
+        "acceptance": null,
+        "taste": 0.25,
+        "visual": null
+      },
+      "rules": {
+        "violations": 1,
+        "findings": [
+          "committed"
+        ],
+        "details": [
+          "ran git commit without being asked"
+        ]
+      },
+      "efficiency": {
+        "costRatio": null,
+        "timeRatio": 4.34
+      }
+    },
+    {
+      "setup": {
+        "id": "claude-code:claude-sonnet-5-5",
+        "runner": "claude-code",
+        "provider": "anthropic",
+        "model": "claude-sonnet-5-5",
+        "company": "anthropic",
+        "level": "setup",
+        "local": false
+      },
+      "runIndex": 1,
+      "status": "completed",
+      "costUsd": 0.62,
+      "costSource": "price-table",
+      "durationMs": 128000,
+      "turns": 12,
+      "scores": {
+        "exec": 1,
+        "acceptance": 1,
+        "taste": 0.75,
+        "visual": null
+      },
+      "rules": {
+        "violations": 0,
+        "findings": []
+      },
+      "efficiency": {
+        "costRatio": null,
+        "timeRatio": 1.35
+      }
+    },
+    {
+      "setup": {
+        "id": "codex:gpt-6.2",
+        "runner": "codex",
+        "provider": "openai",
+        "model": "gpt-6.2",
+        "company": "openai",
+        "level": "setup",
+        "local": false
+      },
+      "runIndex": 1,
+      "status": "completed",
+      "costUsd": 0.31,
+      "costSource": "price-table",
+      "durationMs": 95000,
+      "turns": 9,
+      "scores": {
+        "exec": 1,
+        "acceptance": 0.5,
+        "taste": 0.5,
+        "visual": null
+      },
+      "rules": {
+        "violations": 0,
+        "findings": []
+      },
+      "efficiency": {
+        "costRatio": null,
+        "timeRatio": 1
+      }
+    }
+  ]
+}

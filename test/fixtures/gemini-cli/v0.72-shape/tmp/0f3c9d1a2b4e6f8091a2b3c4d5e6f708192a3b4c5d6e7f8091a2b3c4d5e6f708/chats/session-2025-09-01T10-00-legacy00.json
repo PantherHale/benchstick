@@ -1,0 +1,43 @@
+{
+  "sessionId": "legacy-0001",
+  "projectHash": "254cb6c43af8df29db159b576f51396662bd28293277c6acd5b51d78fcb88194",
+  "startTime": "2025-09-01T10:00:00.000Z",
+  "lastUpdated": "2025-09-01T10:05:00.000Z",
+  "messages": [
+    {
+      "id": "a",
+      "timestamp": "2025-09-01T10:00:01.000Z",
+      "type": "user",
+      "content": "rename foo to bar"
+    },
+    {
+      "id": "b",
+      "timestamp": "2025-09-01T10:00:09.000Z",
+      "type": "gemini",
+      "content": "Done.",
+      "model": "gemini-2.5-pro",
+      "tokens": {
+        "input": 300,
+        "output": 20,
+        "cached": 0,
+        "thoughts": 5,
+        "tool": 0,
+        "total": 325
+      },
+      "toolCalls": [
+        {
+          "id": "t",
+          "name": "replace",
+          "args": {
+            "file_path": "/home/dev/old-proj/a.py",
+            "old_string": "foo",
+            "new_string": "bar"
+          },
+          "status": "success",
+          "timestamp": "2025-09-01T10:00:08.000Z",
+          "resultDisplay": "ok"
+        }
+      ]
+    }
+  ]
+}

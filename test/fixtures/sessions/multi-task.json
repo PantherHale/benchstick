@@ -1,0 +1,349 @@
+{
+  "id": "fixture-multi-task",
+  "source": "claude-code",
+  "filePath": "/home/dev/.claude/projects/example/fixture-multi-task.jsonl",
+  "projectPath": "/home/dev/example",
+  "gitBranch": "main",
+  "toolVersion": "2.0.14",
+  "startedAt": "2026-01-01T00:00:00.000Z",
+  "endedAt": "2026-01-01T01:04:00.000Z",
+  "models": [
+    "claude-sonnet-4-5",
+    "claude-opus-4-1"
+  ],
+  "events": [
+    {
+      "uuid": "u1",
+      "parentUuid": null,
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "Rename the getUser helper to fetchUser everywhere",
+      "slashCommand": null
+    },
+    {
+      "uuid": "u2",
+      "parentUuid": "u1",
+      "timestamp": "2026-01-01T00:00:10.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u2",
+      "model": "claude-sonnet-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Edit",
+          "input": {
+            "file_path": "/home/dev/example/src/api.ts",
+            "old_string": "a",
+            "new_string": "b"
+          },
+          "filesWritten": [
+            "/home/dev/example/src/api.ts"
+          ],
+          "id": "e1"
+        },
+        {
+          "name": "Edit",
+          "input": {
+            "file_path": "/home/dev/example/src/user.ts",
+            "old_string": "a",
+            "new_string": "b"
+          },
+          "filesWritten": [
+            "/home/dev/example/src/user.ts"
+          ],
+          "id": "e2"
+        }
+      ],
+      "usage": {
+        "inputTokens": 10,
+        "outputTokens": 200,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 8000
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u3",
+      "parentUuid": "u2",
+      "timestamp": "2026-01-01T00:00:11.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "e1",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "ok",
+          "exitCode": null
+        },
+        {
+          "toolUseId": "e2",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "ok",
+          "exitCode": null
+        }
+      ]
+    },
+    {
+      "uuid": "u4",
+      "parentUuid": "u3",
+      "timestamp": "2026-01-01T00:00:20.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u4",
+      "model": "claude-sonnet-4-5",
+      "text": "Renamed in 2 files. Should I also update the docs?",
+      "toolCalls": [],
+      "usage": {
+        "inputTokens": 5,
+        "outputTokens": 30,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 8200
+      },
+      "stopReason": "end_turn"
+    },
+    {
+      "uuid": "u5",
+      "parentUuid": "u4",
+      "timestamp": "2026-01-01T00:00:40.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "no",
+      "slashCommand": null
+    },
+    {
+      "uuid": "u6",
+      "parentUuid": "u5",
+      "timestamp": "2026-01-01T00:00:45.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u6",
+      "model": "claude-sonnet-4-5",
+      "text": "OK, leaving the docs.",
+      "toolCalls": [],
+      "usage": {
+        "inputTokens": 5,
+        "outputTokens": 10,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 8300
+      },
+      "stopReason": "end_turn"
+    },
+    {
+      "uuid": "u7",
+      "parentUuid": "u6",
+      "timestamp": "2026-01-01T00:02:00.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "Now add a CSV export button to the reports page",
+      "slashCommand": null
+    },
+    {
+      "uuid": "u8",
+      "parentUuid": "u7",
+      "timestamp": "2026-01-01T00:02:10.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u8",
+      "model": "claude-sonnet-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Write",
+          "input": {
+            "file_path": "/home/dev/example/src/reports/csv.ts",
+            "content": "x"
+          },
+          "filesWritten": [
+            "/home/dev/example/src/reports/csv.ts"
+          ],
+          "id": "w1"
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "rm -rf node_modules"
+          },
+          "filesWritten": [],
+          "id": "b1",
+          "command": "rm -rf node_modules"
+        }
+      ],
+      "usage": {
+        "inputTokens": 10,
+        "outputTokens": 400,
+        "cacheWriteTokens": 1000,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 1000,
+        "cacheReadTokens": 9000
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u9",
+      "parentUuid": "u8",
+      "timestamp": "2026-01-01T00:02:20.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "w1",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "ok",
+          "exitCode": null
+        },
+        {
+          "toolUseId": "b1",
+          "isError": true,
+          "rejectedByUser": true,
+          "text": "The user doesn't want to proceed with this tool use.",
+          "exitCode": null
+        }
+      ]
+    },
+    {
+      "uuid": "u10",
+      "parentUuid": "u9",
+      "timestamp": "2026-01-01T00:02:21.000Z",
+      "isSidechain": false,
+      "kind": "interrupt",
+      "during": "tool_use"
+    },
+    {
+      "uuid": "u11",
+      "parentUuid": "u10",
+      "timestamp": "2026-01-01T00:02:30.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "use the existing download helper instead",
+      "slashCommand": null
+    },
+    {
+      "uuid": "u12",
+      "parentUuid": "u11",
+      "timestamp": "2026-01-01T00:02:40.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u12",
+      "model": "claude-sonnet-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Edit",
+          "input": {
+            "file_path": "/home/dev/example/src/reports/csv.ts",
+            "old_string": "a",
+            "new_string": "b"
+          },
+          "filesWritten": [
+            "/home/dev/example/src/reports/csv.ts"
+          ],
+          "id": "e3"
+        }
+      ],
+      "usage": {
+        "inputTokens": 10,
+        "outputTokens": 100,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 10000
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u13",
+      "parentUuid": "u12",
+      "timestamp": "2026-01-01T00:02:41.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "e3",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "ok",
+          "exitCode": null
+        }
+      ]
+    },
+    {
+      "uuid": "u14",
+      "parentUuid": "u13",
+      "timestamp": "2026-01-01T00:03:20.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "/clear",
+      "slashCommand": "/clear"
+    },
+    {
+      "uuid": "u15",
+      "parentUuid": "u14",
+      "timestamp": "2026-01-01T00:03:30.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "Why is the dashboard slow on first load?",
+      "slashCommand": null
+    },
+    {
+      "uuid": "u16",
+      "parentUuid": "u15",
+      "timestamp": "2026-01-01T00:03:50.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u16",
+      "model": "claude-opus-4-1",
+      "text": "The bundle is 4MB.",
+      "toolCalls": [],
+      "usage": {
+        "inputTokens": 3000,
+        "outputTokens": 500,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 0
+      },
+      "stopReason": "end_turn"
+    },
+    {
+      "uuid": "u17",
+      "parentUuid": "u16",
+      "timestamp": "2026-01-01T01:03:50.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "ok",
+      "slashCommand": null
+    },
+    {
+      "uuid": "u18",
+      "parentUuid": "u17",
+      "timestamp": "2026-01-01T01:04:00.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u18",
+      "model": "claude-opus-4-1",
+      "text": "Continuing.",
+      "toolCalls": [],
+      "usage": {
+        "inputTokens": 3100,
+        "outputTokens": 50,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 0
+      },
+      "stopReason": "end_turn"
+    }
+  ],
+  "warnings": []
+}

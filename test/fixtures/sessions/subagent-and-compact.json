@@ -1,0 +1,252 @@
+{
+  "id": "fixture-subagent",
+  "source": "claude-code",
+  "filePath": "/home/dev/.claude/projects/example/fixture-subagent.jsonl",
+  "projectPath": "/home/dev/example",
+  "gitBranch": "main",
+  "toolVersion": "2.0.14",
+  "startedAt": "2026-01-01T00:00:00.000Z",
+  "endedAt": "2026-01-01T00:00:40.000Z",
+  "models": [
+    "claude-sonnet-4-5",
+    "claude-haiku-4-5"
+  ],
+  "events": [
+    {
+      "uuid": "u1",
+      "parentUuid": null,
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "/model sonnet",
+      "slashCommand": "/model"
+    },
+    {
+      "uuid": "u2",
+      "parentUuid": "u1",
+      "timestamp": "2026-01-01T00:00:05.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "Find where retries are configured and make the backoff exponential",
+      "slashCommand": null
+    },
+    {
+      "uuid": "u3",
+      "parentUuid": "u2",
+      "timestamp": "2026-01-01T00:00:10.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u3",
+      "model": "claude-sonnet-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Task",
+          "input": {
+            "description": "find retry config",
+            "prompt": "Search for retry config"
+          },
+          "filesWritten": [],
+          "id": "t1"
+        }
+      ],
+      "usage": {
+        "inputTokens": 4,
+        "outputTokens": 80,
+        "cacheWriteTokens": 5000,
+        "cacheWrite5mTokens": 5000,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 5000
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u4",
+      "parentUuid": "u3",
+      "timestamp": "2026-01-01T00:00:11.000Z",
+      "isSidechain": true,
+      "kind": "user_prompt",
+      "text": "Search for retry config",
+      "slashCommand": null
+    },
+    {
+      "uuid": "u5",
+      "parentUuid": "u4",
+      "timestamp": "2026-01-01T00:00:12.000Z",
+      "isSidechain": true,
+      "kind": "assistant",
+      "messageId": "msg_u5",
+      "model": "claude-haiku-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -rn retry src"
+          },
+          "filesWritten": [],
+          "id": "s1",
+          "command": "grep -rn retry src"
+        }
+      ],
+      "usage": {
+        "inputTokens": 900,
+        "outputTokens": 30,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 0
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u6",
+      "parentUuid": "u5",
+      "timestamp": "2026-01-01T00:00:13.000Z",
+      "isSidechain": true,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "s1",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "src/http.ts:12: retries: 3",
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "uuid": "u7",
+      "parentUuid": "u6",
+      "timestamp": "2026-01-01T00:00:14.000Z",
+      "isSidechain": true,
+      "kind": "assistant",
+      "messageId": "msg_u7",
+      "model": "claude-haiku-4-5",
+      "text": "Retries are in src/http.ts line 12.",
+      "toolCalls": [],
+      "usage": {
+        "inputTokens": 1000,
+        "outputTokens": 20,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 0
+      },
+      "stopReason": "end_turn"
+    },
+    {
+      "uuid": "u8",
+      "parentUuid": "u7",
+      "timestamp": "2026-01-01T00:00:15.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "t1",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "Retries are in src/http.ts line 12.",
+          "exitCode": null
+        }
+      ]
+    },
+    {
+      "uuid": "u9",
+      "parentUuid": "u8",
+      "timestamp": "2026-01-01T00:00:20.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u9",
+      "model": "claude-sonnet-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Edit",
+          "input": {
+            "file_path": "/home/dev/example/src/http.ts",
+            "old_string": "a",
+            "new_string": "b"
+          },
+          "filesWritten": [
+            "/home/dev/example/src/http.ts"
+          ],
+          "id": "e1"
+        }
+      ],
+      "usage": {
+        "inputTokens": 4,
+        "outputTokens": 200,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 10000
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u10",
+      "parentUuid": "u9",
+      "timestamp": "2026-01-01T00:00:21.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "e1",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "ok",
+          "exitCode": null
+        }
+      ]
+    },
+    {
+      "uuid": "u11",
+      "parentUuid": "u10",
+      "timestamp": "2026-01-01T00:00:30.000Z",
+      "isSidechain": false,
+      "kind": "compact"
+    },
+    {
+      "uuid": "u12",
+      "parentUuid": "u11",
+      "timestamp": "2026-01-01T00:00:31.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u12",
+      "model": "<synthetic>",
+      "text": "No response requested.",
+      "toolCalls": [],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 0
+      },
+      "stopReason": "end_turn"
+    },
+    {
+      "uuid": "u13",
+      "parentUuid": "u12",
+      "timestamp": "2026-01-01T00:00:40.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u13",
+      "model": "claude-sonnet-4-5",
+      "text": "Backoff is now exponential.",
+      "toolCalls": [],
+      "usage": {
+        "inputTokens": 4,
+        "outputTokens": 30,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 3000
+      },
+      "stopReason": "end_turn"
+    }
+  ],
+  "warnings": []
+}

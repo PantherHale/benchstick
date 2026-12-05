@@ -1,0 +1,13 @@
+{
+  "id": "msg_FAKE02cccccccccccccccccccc",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    { "type": "redacted_thinking", "data": "FAKE-REDACTED-OPAQUE-PAYLOAD-0001" },
+    { "type": "text", "text": "The file exports a single main() function." }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": { "input_tokens": 40, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 9500, "output_tokens": 30 }
+}

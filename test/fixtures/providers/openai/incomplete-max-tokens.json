@@ -1,0 +1,12 @@
+{
+  "id": "resp_FAKE03aaaaaaaaaaaaaaaaaaaa",
+  "object": "response",
+  "status": "incomplete",
+  "error": null,
+  "incomplete_details": { "reason": "max_output_tokens" },
+  "model": "gpt-5.2-2026-01-01",
+  "output": [
+    { "id": "rs_FAKE03bbbbbbbbbbbbbbbbbbbb", "type": "reasoning", "summary": [], "encrypted_content": "gAAAAA-FAKE-ENCRYPTED-0003" }
+  ],
+  "usage": { "input_tokens": 100, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 64, "output_tokens_details": { "reasoning_tokens": 64 }, "total_tokens": 164 }
+}

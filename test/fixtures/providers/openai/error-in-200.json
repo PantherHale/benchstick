@@ -1,0 +1,10 @@
+{
+  "id": "resp_FAKE06aaaaaaaaaaaaaaaaaaaa",
+  "object": "response",
+  "status": "failed",
+  "error": { "code": "server_error", "message": "The model failed to generate a response." },
+  "incomplete_details": null,
+  "model": "gpt-5.2-2026-01-01",
+  "output": [],
+  "usage": null
+}

@@ -1,0 +1,31 @@
+{
+  "name": "benchstick",
+  "version": "0.1.0",
+  "description": "Personal, cross-company benchmark for AI coding: offline scan, replay, six-layer grading and Bradley-Terry recommendations per project.",
+  "license": "MIT",
+  "keywords": ["ai", "coding-agents", "benchmark", "llm", "evaluation", "claude-code", "codex", "gemini-cli", "mcp", "local-first"],
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "benchstick": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "spec"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import ./test/setup/hide-windows.ts --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "check": "npm run typecheck && npm test",
+    "scan": "node src/cli.ts scan",
+    "build:plugin": "npm run build && node scripts/build-plugin.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

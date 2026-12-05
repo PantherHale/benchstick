@@ -1,0 +1,127 @@
+# Benchstick GitHub Action (P8): re-run your team's shared suite when a model,
+# tool, skill or instruction file changes, and post the result to the job summary.
+#
+# STATUS: written and statically checked (test/action/action.test.ts) but NOT yet
+# run on GitHub. Read action/README.md before relying on it.
+name: Benchstick suite
+description: Replay a team's shared Task Card suite on chosen AI coding setups under a hard budget, grade it, and summarise.
+branding:
+  icon: bar-chart-2
+  color: blue
+
+inputs:
+  setups:
+    description: Comma-separated setups, e.g. "claude-code:claude-opus-5-5,codex:gpt-6.2-sol,agent:google:gemini-3-pro".
+    required: true
+  budget:
+    description: Hard money cap in USD for the whole run (required, no default on purpose).
+    required: true
+  suite:
+    description: Folder of PRIVATE Task Cards in this repository (made with `benchstick card export`).
+    default: .benchstick/suite
+  runs:
+    description: Runs per setup and task (AI output varies; 3 is better, 1 is cheaper).
+    default: '1'
+  judges:
+    description: Optional judge panel for the taste layer, e.g. "anthropic:claude-sonnet-4-5,openai:gpt-6.2". Empty = no judges.
+    default: ''
+  cli:
+    description: >-
+      How to start Benchstick. Default runs the published npm package. Until it is
+      published, point this at a checkout, e.g. "node ./tools/benchstick/src/cli.ts".
+    default: npx --yes benchstick@0.1.0
+  allow-weak-sandbox:
+    description: >-
+      'true' runs without an OS file sandbox (network-only isolation). Needed when
+      bubblewrap cannot run on the runner. The runner is throwaway, but the AI then
+      has the whole runner filesystem, including this checkout.
+    default: 'false'
+  trunk:
+    description: Branch the suite's commits live on.
+    default: main
+
+outputs:
+  summary-file:
+    description: Markdown summary that was also written to the job summary.
+    value: ${{ steps.summary.outputs.file }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+
+    - name: Install bubblewrap (file sandbox)
+      if: runner.os == 'Linux' && inputs.allow-weak-sandbox != 'true'
+      shell: bash
+      run: sudo apt-get update -q && sudo apt-get install -y -q bubblewrap
+
+    - name: Prepare
+      shell: bash
+      env:
+        SUITE: ${{ inputs.suite }}
+        TRUNK: ${{ inputs.trunk }}
+        BENCHSTICK_CLI: ${{ inputs.cli }}
+      run: |
+        set -euo pipefail
+        echo "BENCHSTICK_HOME=$RUNNER_TEMP/benchstick" >> "$GITHUB_ENV"
+        export BENCHSTICK_HOME="$RUNNER_TEMP/benchstick"
+        mkdir -p "$BENCHSTICK_HOME"
+        if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+          echo "::error::Benchstick needs full git history (actions/checkout with fetch-depth: 0)."
+          exit 1
+        fi
+        $BENCHSTICK_CLI suite import "$SUITE" --repo "$GITHUB_WORKSPACE" --trunk "$TRUNK"
+
+    - name: Replay (hard budget)
+      shell: bash
+      env:
+        SETUPS: ${{ inputs.setups }}
+        BUDGET: ${{ inputs.budget }}
+        RUNS: ${{ inputs.runs }}
+        WEAK: ${{ inputs.allow-weak-sandbox }}
+        BENCHSTICK_CLI: ${{ inputs.cli }}
+      run: |
+        set -euo pipefail
+        extra=()
+        if [ "$WEAK" = "true" ]; then extra+=(--allow-weak-sandbox); fi
+        $BENCHSTICK_CLI run --setups "$SETUPS" --dry-run
+        $BENCHSTICK_CLI run --setups "$SETUPS" --budget "$BUDGET" --runs "$RUNS" "${extra[@]}"
+
+    - name: Grade
+      shell: bash
+      env:
+        JUDGES: ${{ inputs.judges }}
+        BENCHSTICK_CLI: ${{ inputs.cli }}
+      run: |
+        set -euo pipefail
+        if [ -n "$JUDGES" ]; then $BENCHSTICK_CLI grade --judges "$JUDGES"; else $BENCHSTICK_CLI grade; fi
+
+    - name: Summary
+      id: summary
+      shell: bash
+      env:
+        BENCHSTICK_CLI: ${{ inputs.cli }}
+      run: |
+        set -euo pipefail
+        out="$RUNNER_TEMP/benchstick-summary.md"
+        {
+          echo "## Benchstick suite results"
+          echo
+          echo '```'
+          $BENCHSTICK_CLI recommend || true
+          echo
+          $BENCHSTICK_CLI impact || true
+          echo '```'
+        } > "$out"
+        cat "$out" >> "$GITHUB_STEP_SUMMARY"
+        echo "file=$out" >> "$GITHUB_OUTPUT"
+        $BENCHSTICK_CLI card export --shareable --out "$RUNNER_TEMP/benchstick-cards"
+        $BENCHSTICK_CLI report --out "$RUNNER_TEMP/benchstick-cards/report.html" || true
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: benchstick-results
+        path: ${{ runner.temp }}/benchstick-cards
+        retention-days: 30

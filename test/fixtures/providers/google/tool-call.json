@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          { "text": "I'll read the file first." },
+          {
+            "functionCall": { "name": "read_file", "args": { "path": "src/add.ts" } },
+            "thoughtSignature": "FAKE-SIG-call-0002"
+          },
+          { "functionCall": { "name": "list_dir", "args": { "path": "src" } } }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 500,
+    "toolUsePromptTokenCount": 20,
+    "candidatesTokenCount": 30,
+    "thoughtsTokenCount": 120,
+    "totalTokenCount": 670
+  },
+  "modelVersion": "gemini-3-pro-preview",
+  "responseId": "fake-google-resp-0002"
+}

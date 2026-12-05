@@ -1,0 +1,6 @@
+{"id": "0188aaaa-0000-4000-8000-000000000002", "timestamp": "2025-05-01T09:00:00.000Z", "instructions": ""}
+{"record_type": "state"}
+{"type": "message", "role": "user", "content": [{"type": "input_text", "text": "add a README"}]}
+{"type": "function_call", "name": "shell", "arguments": "{\"command\": [\"apply_patch\", \"*** Begin Patch\\n*** Add File: README.md\\n+# Hello\\n*** End Patch\"]}", "call_id": "c1"}
+{"type": "function_call_output", "call_id": "c1", "output": "{\"output\": \"Done!\", \"metadata\": {\"exit_code\": 0}}"}
+{"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "Added README.md"}]}

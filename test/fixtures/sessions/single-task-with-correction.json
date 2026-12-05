@@ -1,0 +1,367 @@
+{
+  "id": "fixture-single-task",
+  "source": "claude-code",
+  "filePath": "/home/dev/.claude/projects/example/fixture-single-task.jsonl",
+  "projectPath": "/home/dev/example",
+  "gitBranch": "main",
+  "toolVersion": "2.0.14",
+  "startedAt": "2026-01-01T00:00:00.000Z",
+  "endedAt": "2026-01-01T00:06:40.000Z",
+  "models": [
+    "claude-sonnet-4-5"
+  ],
+  "events": [
+    {
+      "uuid": "u1",
+      "parentUuid": null,
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "Add input validation to the signup form in src/signup.tsx",
+      "slashCommand": null
+    },
+    {
+      "uuid": "u2",
+      "parentUuid": "u1",
+      "timestamp": "2026-01-01T00:00:05.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u2",
+      "model": "claude-sonnet-4-5",
+      "text": "I'll add validation.",
+      "toolCalls": [
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "/home/dev/example/src/signup.tsx"
+          },
+          "filesWritten": [],
+          "id": "r1"
+        }
+      ],
+      "usage": {
+        "inputTokens": 3,
+        "outputTokens": 40,
+        "cacheWriteTokens": 2000,
+        "cacheWrite5mTokens": 2000,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 12000
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u3",
+      "parentUuid": "u2",
+      "timestamp": "2026-01-01T00:00:06.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "r1",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "export function Signup() {}",
+          "exitCode": null
+        }
+      ]
+    },
+    {
+      "uuid": "u4",
+      "parentUuid": "u3",
+      "timestamp": "2026-01-01T00:00:20.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u4",
+      "model": "claude-sonnet-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Edit",
+          "input": {
+            "file_path": "/home/dev/example/src/signup.tsx",
+            "old_string": "a",
+            "new_string": "b"
+          },
+          "filesWritten": [
+            "/home/dev/example/src/signup.tsx"
+          ],
+          "id": "e1"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2,
+        "outputTokens": 300,
+        "cacheWriteTokens": 500,
+        "cacheWrite5mTokens": 500,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 14000
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u5",
+      "parentUuid": "u4",
+      "timestamp": "2026-01-01T00:00:21.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "e1",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "ok",
+          "exitCode": null
+        }
+      ]
+    },
+    {
+      "uuid": "u6",
+      "parentUuid": "u5",
+      "timestamp": "2026-01-01T00:00:30.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u6",
+      "model": "claude-sonnet-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "npm test -- signup"
+          },
+          "filesWritten": [],
+          "id": "b1",
+          "command": "npm test -- signup"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2,
+        "outputTokens": 30,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 14500
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u7",
+      "parentUuid": "u6",
+      "timestamp": "2026-01-01T00:00:45.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "b1",
+          "isError": true,
+          "rejectedByUser": false,
+          "text": "FAIL src/signup.test.tsx",
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "uuid": "u8",
+      "parentUuid": "u7",
+      "timestamp": "2026-01-01T00:01:00.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u8",
+      "model": "claude-sonnet-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Edit",
+          "input": {
+            "file_path": "/home/dev/example/src/signup.tsx",
+            "old_string": "a",
+            "new_string": "b"
+          },
+          "filesWritten": [
+            "/home/dev/example/src/signup.tsx"
+          ],
+          "id": "e2"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2,
+        "outputTokens": 120,
+        "cacheWriteTokens": 300,
+        "cacheWrite5mTokens": 300,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 15000
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u9",
+      "parentUuid": "u8",
+      "timestamp": "2026-01-01T00:01:01.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "e2",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "ok",
+          "exitCode": null
+        }
+      ]
+    },
+    {
+      "uuid": "u10",
+      "parentUuid": "u9",
+      "timestamp": "2026-01-01T00:01:10.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u10",
+      "model": "claude-sonnet-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "npm test -- signup"
+          },
+          "filesWritten": [],
+          "id": "b2",
+          "command": "npm test -- signup"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2,
+        "outputTokens": 30,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 15300
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u11",
+      "parentUuid": "u10",
+      "timestamp": "2026-01-01T00:01:25.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "b2",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "PASS",
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "uuid": "u12",
+      "parentUuid": "u11",
+      "timestamp": "2026-01-01T00:01:30.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u12",
+      "model": "claude-sonnet-4-5",
+      "text": "Validation added and tests pass.",
+      "toolCalls": [],
+      "usage": {
+        "inputTokens": 2,
+        "outputTokens": 60,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 15400
+      },
+      "stopReason": "end_turn"
+    },
+    {
+      "uuid": "u13",
+      "parentUuid": "u12",
+      "timestamp": "2026-01-01T00:05:00.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "that's not what I asked, the email field still accepts anything",
+      "slashCommand": null
+    },
+    {
+      "uuid": "u14",
+      "parentUuid": "u13",
+      "timestamp": "2026-01-01T00:05:20.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u14",
+      "model": "claude-sonnet-4-5",
+      "text": "",
+      "toolCalls": [
+        {
+          "name": "Edit",
+          "input": {
+            "file_path": "/home/dev/example/src/signup.tsx",
+            "old_string": "a",
+            "new_string": "b"
+          },
+          "filesWritten": [
+            "/home/dev/example/src/signup.tsx"
+          ],
+          "id": "e3"
+        }
+      ],
+      "usage": {
+        "inputTokens": 5,
+        "outputTokens": 150,
+        "cacheWriteTokens": 400,
+        "cacheWrite5mTokens": 400,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 15500
+      },
+      "stopReason": "tool_use"
+    },
+    {
+      "uuid": "u15",
+      "parentUuid": "u14",
+      "timestamp": "2026-01-01T00:05:21.000Z",
+      "isSidechain": false,
+      "kind": "tool_result",
+      "results": [
+        {
+          "toolUseId": "e3",
+          "isError": false,
+          "rejectedByUser": false,
+          "text": "ok",
+          "exitCode": null
+        }
+      ]
+    },
+    {
+      "uuid": "u16",
+      "parentUuid": "u15",
+      "timestamp": "2026-01-01T00:05:30.000Z",
+      "isSidechain": false,
+      "kind": "assistant",
+      "messageId": "msg_u16",
+      "model": "claude-sonnet-4-5",
+      "text": "Email is now validated with a pattern check.",
+      "toolCalls": [],
+      "usage": {
+        "inputTokens": 2,
+        "outputTokens": 40,
+        "cacheWriteTokens": 0,
+        "cacheWrite5mTokens": 0,
+        "cacheWrite1hTokens": 0,
+        "cacheReadTokens": 16000
+      },
+      "stopReason": "end_turn"
+    },
+    {
+      "uuid": "u17",
+      "parentUuid": "u16",
+      "timestamp": "2026-01-01T00:06:40.000Z",
+      "isSidechain": false,
+      "kind": "user_prompt",
+      "text": "lgtm, thanks",
+      "slashCommand": null
+    }
+  ],
+  "warnings": []
+}

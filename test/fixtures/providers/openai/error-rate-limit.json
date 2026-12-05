@@ -1,0 +1,1 @@
+{ "error": { "message": "Rate limit reached for gpt-5.2 in organization org-FAKE on tokens per min.", "type": "tokens", "param": null, "code": "rate_limit_exceeded" } }
